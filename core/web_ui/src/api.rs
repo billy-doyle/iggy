@@ -24,6 +24,7 @@ use serde::{Deserialize, Serialize};
 use web_sys::RequestRedirect;
 
 use crate::auth::Session;
+use crate::changes::MetadataChanges;
 use crate::models::{
     CreatePartitions, CreateStream, CreateTopic, CreateUser, DeletePartitions, IdentityInfo,
     LoginUser, PolledMessages, Stats, Stream, StreamDetails, StreamUpdate, TopicDetails,
@@ -136,6 +137,13 @@ impl ApiClient {
 
     pub async fn user(&self, user_id: u32) -> Result<UserInfoDetails, ApiError> {
         self.get(&format!("/users/{user_id}"), &[]).await
+    }
+
+    pub async fn metadata_changes(
+        &self,
+        query: &[(&str, String)],
+    ) -> Result<MetadataChanges, ApiError> {
+        self.get("/metadata/changes", query).await
     }
 
     pub async fn stats(&self) -> Result<Stats, ApiError> {
